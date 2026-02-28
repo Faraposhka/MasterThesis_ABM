@@ -1,0 +1,178 @@
+dataset:
+  name: GAMA Simulation Inputs
+  description: >
+    Flat CSV files loaded by the GAMA agent-based model at initialization.
+    These are simplified/flattened versions of the processed population and
+    route data, optimized for fast loading in the simulation platform.
+  coordinate_system: "WGS 84 (EPSG:4326)"
+  simulation_platform: "GAMA 1.9.x"
+
+files:
+  agents_sample.csv:
+    description: >
+      One row per agent. Contains the minimal attributes needed by the GAMA
+      model to initialize each person agent with home location and mobility assets.
+    full_size: 304,856 agents
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      person_id:
+        type: string
+        description: Unique agent identifier
+        example: "50101_0"
+      household_id:
+        type: string
+        description: Household the agent belongs to
+      age:
+        type: integer
+        description: Agent age in years
+      gender:
+        type: string
+        values: [male, female, unknown]
+      has_car:
+        type: integer
+        description: "1 if the agent has access to a car, 0 otherwise"
+        values: [0, 1]
+      has_bicycle:
+        type: integer
+        description: "1 if the agent has access to a bicycle"
+        values: [0, 1]
+      has_pt_card:
+        type: integer
+        description: "1 if the agent has a public transport pass"
+        values: [0, 1]
+      has_license:
+        type: integer
+        description: "1 if the agent holds a driving license"
+        values: [0, 1]
+      home_building_id:
+        type: integer
+        description: Building ID where the agent lives (FK to buildings_simple)
+      home_lon:
+        type: float
+        description: Longitude of home building centroid
+        unit: degrees (WGS 84)
+      home_lat:
+        type: float
+        description: Latitude of home building centroid
+        unit: degrees (WGS 84)
+
+  trips_with_routes_sample.csv:
+    description: >
+      Precomputed trip table with route availability flags and travel metrics
+      for each transport mode. The GAMA model uses this to assign modes and
+      schedule movements.
+    full_size: 2,149,983 trips
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      trip_id:
+        type: integer
+        description: Sequential trip identifier
+      person_id:
+        type: string
+        description: Agent performing this trip
+      origin_building:
+        type: integer
+        description: Building ID at trip origin
+      dest_building:
+        type: integer
+        description: Building ID at trip destination
+      origin_lon:
+        type: float
+        description: Origin longitude
+      origin_lat:
+        type: float
+        description: Origin latitude
+      dest_lon:
+        type: float
+        description: Destination longitude
+      dest_lat:
+        type: float
+        description: Destination latitude
+      depart_min:
+        type: integer
+        description: Departure time in minutes since midnight
+      day_type:
+        type: string
+        values: [weekday, weekend]
+      has_car_route:
+        type: integer
+        description: "1 if a car route was found for this OD pair"
+        values: [0, 1]
+      has_pt_route:
+        type: integer
+        description: "1 if a public transport route was found"
+        values: [0, 1]
+      has_bike_route:
+        type: integer
+        description: "1 if a bicycle route was found"
+        values: [0, 1]
+      has_foot_route:
+        type: integer
+        description: "1 if a walking route was found"
+        values: [0, 1]
+      car_duration_s:
+        type: float
+        description: Car route travel time in seconds (0 if no route)
+      pt_duration_s:
+        type: float
+        description: Public transport travel time in seconds
+      bike_duration_s:
+        type: float
+        description: Bicycle travel time in seconds
+      foot_duration_s:
+        type: float
+        description: Walking travel time in seconds
+      car_distance_m:
+        type: float
+        description: Car route distance in meters
+      pt_distance_m:
+        type: float
+        description: PT route distance in meters (access/egress legs only)
+      bike_distance_m:
+        type: float
+        description: Bicycle route distance in meters
+      foot_distance_m:
+        type: float
+        description: Walking route distance in meters
+      car_route_key:
+        type: string
+        description: Cache key for the car route geometry (optional)
+      pt_route_key:
+        type: string
+        description: Cache key for the PT route
+      bike_route_key:
+        type: string
+        description: Cache key for the bicycle route
+      foot_route_key:
+        type: string
+        description: Cache key for the walking route
+        format: "origin_lon,origin_lat|dest_lon,dest_lat|mode"
+      available_modes:
+        type: string
+        description: Comma-separated list of modes with valid routes
+        example: "foot,pt"
+
+  buildings_sample.csv:
+    description: >
+      Building centroid lookup table. Each row is a geocoded building
+      used as origin/destination for agent trips.
+    full_size: 112,111 buildings
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      id:
+        type: integer
+        description: Unique building identifier (referenced by all other tables)
+      lon:
+        type: float
+        description: Longitude of building centroid
+        unit: degrees (WGS 84)
+      lat:
+        type: float
+        description: Latitude of building centroid
+        unit: degrees (WGS 84)

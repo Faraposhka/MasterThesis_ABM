@@ -1,0 +1,134 @@
+dataset:
+  name: Simulation Outputs
+  description: >
+    Results produced by the GAMA agent-based simulation. Includes aggregate
+    mode statistics (with bicycle correction applied), temporal activity
+    profiles at 5-minute resolution, and spatial density grids.
+  simulation_platform: "GAMA 1.9.x"
+  simulation_day: "Representative weekday, 24 h"
+  total_agents: 304,856
+  total_trips: 1,783,718
+
+files:
+  mode_statistics_corrected.csv:
+    description: >
+      Aggregate trip statistics per transport mode for the full simulation day.
+      Bicycle durations have been corrected with a temporal compression factor
+      of 0.275 to adjust routing engine anomalies (raw avg speed 4.1 km/h →
+      corrected 15.0 km/h). This file is complete (not sampled).
+    full_size: 4 rows (one per mode)
+    separator: ","
+    encoding: UTF-8
+    columns:
+      day:
+        type: integer
+        description: Simulation day number
+        values: [1]
+      mode:
+        type: string
+        values: [car, pt, bike, walk]
+      total_trips:
+        type: integer
+        description: Total number of trips for this mode
+      total_distance_km:
+        type: float
+        description: Sum of all trip distances for this mode
+        unit: kilometers
+      total_time_min:
+        type: float
+        description: Sum of all trip durations for this mode
+        unit: minutes
+      avg_distance_km:
+        type: float
+        description: Mean trip distance
+        unit: kilometers
+      avg_time_min:
+        type: float
+        description: Mean trip duration (bicycle corrected)
+        unit: minutes
+      trip_share_pct:
+        type: float
+        description: Percentage share of this mode in total trips
+        unit: percent
+      avg_speed_kmh:
+        type: float
+        description: Mean travel speed (bicycle corrected)
+        unit: km/h
+
+  timeseries_sample.csv:
+    description: >
+      Number of concurrently traveling agents by transport mode, recorded at
+      5-minute intervals over the simulation day. Also includes the count of
+      stationary (non-traveling) agents.
+    full_size: 311 timesteps (04:00 to ~05:35 next day)
+    sample_size: 40 rows
+    separator: ","
+    encoding: UTF-8
+    note: "First line of the original file is a quoted header string; the actual column header is on line 2."
+    columns:
+      timestamp:
+        type: datetime
+        description: Simulation timestamp
+        format: "YYYY-MM-DD HH:MM:SS"
+        example: "2026-01-13 08:00:00"
+      hour:
+        type: integer
+        description: Hour of day (0–23)
+      minute:
+        type: integer
+        description: Minute within the hour (0, 5, 10, ..., 55)
+      traveling_total:
+        type: integer
+        description: Total number of agents currently in transit
+      car:
+        type: integer
+        description: Agents currently traveling by car
+      pt:
+        type: integer
+        description: Agents currently traveling by public transport
+      bike:
+        type: integer
+        description: Agents currently traveling by bicycle
+      walk:
+        type: integer
+        description: Agents currently traveling on foot
+      stationary:
+        type: integer
+        description: Agents not traveling (at activity locations)
+
+  density_difference_sample.csv:
+    description: >
+      Spatial density grid showing the difference between mean daytime
+      (06:00–20:00) and nighttime (00:00–04:00) agent counts per ~1 km cell.
+      Positive values indicate net daytime inflow (commercial/employment areas);
+      negative values indicate net outflow (residential areas).
+    full_size: variable (one row per occupied grid cell)
+    sample_size: 30 rows
+    separator: ","
+    encoding: UTF-8
+    grid:
+      resolution_lon: "~0.0144° (~1 km)"
+      resolution_lat: "~0.0076° (~0.85 km)"
+      coordinate_system: "WGS 84 (EPSG:4326)"
+    columns:
+      grid_x:
+        type: integer
+        description: Grid column index (longitude axis)
+      grid_y:
+        type: integer
+        description: Grid row index (latitude axis)
+      lon_center:
+        type: float
+        description: Longitude of the grid cell center
+      lat_center:
+        type: float
+        description: Latitude of the grid cell center
+      mean_count_night:
+        type: float
+        description: Mean agent count during nighttime hours (00:00–04:00)
+      mean_count_day:
+        type: float
+        description: Mean agent count during daytime hours (06:00–20:00)
+      diff:
+        type: float
+        description: "day − night difference (positive = net inflow)"

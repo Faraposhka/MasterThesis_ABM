@@ -1,0 +1,217 @@
+dataset:
+  name: Synthetic Population
+  description: >
+    Synthetic population generated for the Salzburg region by combining
+    Austrian Time Use Survey activity patterns with local demographic
+    distributions and building registry data. Persons are assigned to
+    households, buildings, and workplaces.
+  coordinate_system: "WGS 84 (EPSG:4326) — building IDs reference buildings_simple.csv"
+  population: 304,856 synthetic agents in 185,596 households
+
+files:
+  households_sample.csv:
+    description: Synthetic households assigned to residential buildings
+    full_size: 185,596 households
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      household_id:
+        type: string
+        description: Unique household identifier (municipality prefix + hash)
+        example: "50101_2bedf0da"
+      building_id:
+        type: integer
+        description: Reference to building centroid in buildings_simple.csv
+        example: 10
+      size:
+        type: integer
+        description: Number of persons in the household
+        values: [1, 2, 3, 4, 5, ...]
+      n_children:
+        type: integer
+        description: Number of children (under 18) in the household
+      muni_id:
+        type: integer
+        description: Municipality code (Gemeindekennziffer)
+        example: 50101
+      n_cars:
+        type: integer
+        description: Number of cars available to the household
+
+  people_with_attrs_sample.csv:
+    description: Synthetic persons with full sociodemographic attributes and mobility assets
+    full_size: 316,307 persons
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      person_id:
+        type: string
+        description: Unique person identifier
+        example: "50101_6"
+      muni_id:
+        type: integer
+        description: Home municipality code
+      home_building_id:
+        type: integer
+        description: Building ID of the person's residence
+      gender:
+        type: string
+        values: [male, female]
+      age_group:
+        type: string
+        description: 5-year age bracket
+        example: "40–44"
+      is_child:
+        type: boolean
+        description: Whether the person is under 18
+      household_id:
+        type: string
+        description: Reference to household
+      n_cars:
+        type: integer
+        description: Cars available in this person's household
+      occupation:
+        type: string
+        values: [worker, studying, pension, unemployed, other]
+      education:
+        type: string
+        description: Highest education level
+        values: [no data, no yet, primary, secondary, high school, university]
+      has_license:
+        type: boolean
+        description: Whether the person holds a driving license
+      has_pt_card:
+        type: boolean
+        description: Whether the person has a public transport pass
+      pt_card_type:
+        type: string
+        description: Type of PT card if applicable
+        values: [klimaticket, semester tickets (school), annual pass, monthly pass, ""]
+      has_bicycle:
+        type: boolean
+        description: Whether the person has access to a bicycle
+      bicycle_type:
+        type: string
+        values: [normal, electric, ""]
+      has_scooter:
+        type: boolean
+      availability_of_car:
+        type: string
+        description: How often the person can use a car
+        values: [all the time, partially, never]
+      availability_of_job_car:
+        type: string
+        values: [all the time, partially, never]
+      commute_days:
+        type: integer
+        description: Number of days per week the person commutes
+      can_wfh:
+        type: string
+        description: Whether the person can work from home
+        values: [yes, no]
+      workplace_muni:
+        type: integer
+        description: Municipality code of workplace (empty if not applicable)
+      workplace_building_id:
+        type: integer
+        description: Building ID of workplace
+
+  persons_with_episodes_sample.csv:
+    description: Activity episodes assigned to synthetic persons from matched diary patterns
+    full_size: 3,582,094 episodes
+    sample_size: 30 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      HID:
+        type: string
+        description: Household ID (synthetic)
+      PID:
+        type: string
+        description: Person ID (synthetic)
+      DIARY:
+        type: integer
+        description: Diary day number (1 = weekday, 2 = weekend)
+      start_slot:
+        type: integer
+        description: Start time slot (10-min intervals, 1 = 04:00)
+      end_slot:
+        type: integer
+        description: End time slot
+      start_min:
+        type: integer
+        description: Start time in minutes since midnight
+      end_min:
+        type: integer
+        description: End time in minutes since midnight
+      MACT_GR:
+        type: integer
+        description: Main activity group code (HETUS classification)
+        values:
+          1: "Personal care / sleep"
+          2: "Eating / meals"
+          3: "Employment / work"
+          4: "Study"
+          5: "Household & family care"
+          6: "Voluntary work / meetings"
+          7: "Social life / entertainment"
+          8: "Sports / outdoor activities"
+          9: "Hobbies / computing"
+      WHERE:
+        type: integer
+        description: Location code
+        values:
+          11: "At home"
+          12: "Second home"
+          19: "Other"
+          24: "Restaurant / café"
+          30: "Workplace"
+          31: "School / university"
+      WGHT2:
+        type: float
+        description: Survey weight (from original diary)
+      day_type:
+        type: string
+        values: [weekday, weekend]
+      n_cars:
+        type: integer
+      has_bicycle:
+        type: boolean
+      has_pt_card:
+        type: boolean
+      availability_of_car:
+        type: string
+      has_license:
+        type: boolean
+      home_building_id:
+        type: integer
+        description: Person's home building ID
+      building_id:
+        type: integer
+        description: Building where this activity takes place
+      workplace_building_id:
+        type: float
+        description: Person's workplace building ID (NaN if not applicable)
+      activity_type:
+        type: string
+        description: Human-readable activity label
+        values: [home, eat, work, study, household, social, sport, hobby, other]
+
+  workplaces_assigned_sample.csv:
+    description: Mapping of workers to workplace buildings based on commute municipality
+    full_size: variable (one row per employed person)
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      PID:
+        type: string
+        description: Person ID
+      workplace_muni:
+        type: integer
+        description: Municipality code of assigned workplace
+      workplace_building_id:
+        type: integer
+        description: Building ID of workplace

@@ -1,0 +1,21 @@
+person_id,household_id,origin_building,dest_building,depart_min,arrive_min,activity_from,activity_to,day_type,n_cars,has_bicycle,has_pt_card,availability_of_car,has_license
+50101_0,50101_e1179d07,4.0,30786.0,480,480,1,3,weekday,0,False,True,all the time,True
+50101_114151,50101_f74207ed,19420.0,4839.0,720,720,1,2,weekend,1,False,True,all the time,True
+50101_128388,50101_dc73460d,22492.0,43805.0,1120,1120,2,7,weekday,1,True,True,never,True
+50101_142646,50101_f92a3c36,9354.0,84145.0,960,960,2,7,weekend,1,False,True,all the time,True
+50101_156947,50101_e157d4ac,50589.0,12899.0,900,900,7,2,weekend,0,True,True,all the time,True
+50101_29419,50101_4a3b6082,7422.0,14108.0,470,470,1,3,weekday,1,False,True,all the time,True
+50101_43724,50101_1063dbd4,10582.0,18440.0,660,660,1,2,weekend,1,False,True,never,True
+50101_58020,50101_356085c7,11743.0,27678.0,840,840,1,7,weekend,1,True,True,partially,True
+50101_72272,50101_37162927,6231.0,12850.0,610,610,2,1,weekend,0,False,True,partially,True
+50101_86740,50101_595e3091,13706.0,5591.0,480,480,1,2,weekend,1,False,True,all the time,True
+50301_158599,50301_cb4a8ad1,80582.0,108014.0,810,810,1,7,weekday,2,False,True,all the time,True
+50305_174302,50305_b16ed5db,51838.0,80318.0,590,590,2,7,weekday,3,False,True,all the time,False
+50310_190147,50310_9050f1de,87194.0,38194.0,1130,1130,1,2,weekday,1,True,True,all the time,True
+50314_205957,50314_d57a7eee,22371.0,32962.0,1080,1080,3,1,weekday,1,True,True,all the time,True
+50317_221701,50317_4e9f6142,66997.0,76913.0,660,660,7,1,weekend,1,True,True,all the time,False
+50323_237400,50323_8e452eb1,22950.0,57588.0,1260,1260,7,1,weekend,2,False,True,all the time,True
+50326_253076,50326_18f6e64b,38861.0,47846.0,440,440,1,3,weekday,2,True,True,partially,False
+50330_268832,50330_948f1858,20758.0,97231.0,1020,1020,6,7,weekday,2,False,True,partially,True
+50337_284599,50337_ace80b5c,107500.0,92926.0,840,840,2,7,weekend,1,False,True,all the time,True
+50338_300495,50338_3a17888e,45143.0,80714.0,870,870,7,6,weekend,1,True,True,all the time,True

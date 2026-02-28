@@ -1,0 +1,96 @@
+dataset:
+  name: Publication-Ready Figures
+  description: >
+    Plots generated from the simulation outputs and route analysis.
+    All figures are provided as PNG at 300 dpi.
+
+files:
+  timeseries_corrected.png:
+    description: >
+      Line chart of concurrent travelers by transport mode over the simulation
+      day (5-min resolution). Bicycle durations corrected. Shows the typical
+      bimodal peak pattern (morning 07–08, afternoon 15–17).
+    type: line chart
+    axes:
+      x: "Time of day (HH:MM)"
+      y: "Number of concurrent travelers"
+    series: [car, pt, bike, walk]
+
+  timeseries_stacked_corrected.png:
+    description: >
+      Stacked area chart of the same temporal data, showing relative mode
+      contributions over time.
+    type: stacked area chart
+    axes:
+      x: "Time of day"
+      y: "Concurrent travelers (stacked)"
+
+  modal_split_pie.png:
+    description: >
+      Pie chart of modal split by number of trips: car 41.9%, PT 24.8%,
+      bicycle 11.9%, walking 21.4%.
+    type: pie chart
+
+  avg_distance_time_bar.png:
+    description: >
+      Grouped bar chart comparing average trip distance (km) and average
+      trip duration (min) across the four transport modes.
+    type: grouped bar chart
+    axes:
+      x: "Transport mode"
+      y_left: "Average distance (km)"
+      y_right: "Average duration (min)"
+
+  density_day_basemap.png:
+    description: >
+      Choropleth map of mean daytime (06:00–20:00) agent density per ~1 km
+      grid cell, overlaid on a CartoDB Voyager basemap. Red shading indicates
+      higher concentrations.
+    type: choropleth map
+    basemap: "CartoDB Voyager (contextily)"
+    color_scheme: sequential red
+    coordinate_system: "EPSG:3857 (Web Mercator)"
+
+  density_night_basemap.png:
+    description: >
+      Choropleth map of mean nighttime (00:00–04:00) agent density per grid cell.
+      Shows residential concentration in suburban areas.
+    type: choropleth map
+    basemap: "CartoDB Voyager"
+    color_scheme: sequential blue
+
+  density_diff_basemap.png:
+    description: >
+      Day-minus-night density difference map with discrete diverging color scheme
+      (red = net inflow / commercial, blue = net outflow / residential).
+      Matches the visual style of Statistik Austria's population difference maps.
+    type: diverging choropleth map
+    basemap: "CartoDB Voyager"
+    color_scheme: "diverging red-blue, 8 discrete classes (±250, ±500, ±1000)"
+    coordinate_system: "EPSG:3857"
+
+  distance_cdf_by_mode_1p5m.png:
+    description: >
+      Cumulative distribution function (CDF) of trip distances by transport mode,
+      computed from a 1.57 million row sample of the route cache.
+    type: CDF plot
+    axes:
+      x: "Distance (m)"
+      y: "Cumulative probability"
+    sample_size: "~1.57 million routes"
+
+  duration_cdf_by_mode_1p5m.png:
+    description: >
+      CDF of trip durations (seconds) by transport mode.
+    type: CDF plot
+    axes:
+      x: "Duration (s)"
+      y: "Cumulative probability"
+
+  speed_cdf_by_mode_1p5m.png:
+    description: >
+      CDF of travel speeds (km/h) by transport mode.
+    type: CDF plot
+    axes:
+      x: "Speed (km/h)"
+      y: "Cumulative probability"

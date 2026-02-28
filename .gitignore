@@ -1,0 +1,11 @@
+# Track only one_pager/ and gtfs_motis/ — ignore everything else
+*
+
+# Allow these directories
+!one_pager/
+!one_pager/**
+!gtfs_motis/
+!gtfs_motis/**
+
+# Allow .gitignore itself
+!.gitignore

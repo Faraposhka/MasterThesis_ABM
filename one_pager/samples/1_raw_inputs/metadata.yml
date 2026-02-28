@@ -1,0 +1,49 @@
+dataset:
+  name: Raw Inputs — Public Demographic Data
+  description: >
+    Publicly available demographic statistics for the Salzburg region.
+    The Austrian Time Use Survey (HETUS) data used in the pipeline is not
+    included due to data protection requirements (Statistik Austria SUF license).
+  source: Statistik Austria — STATcube
+  license: Open Government Data (CC BY 4.0 AT)
+  coordinate_system: N/A
+
+files:
+  sbg_age_gender_sample.csv:
+    description: Population counts by year, district, gender, and 5-year age group
+    full_size: 1,560 records
+    sample_size: 20 rows (evenly spaced)
+    separator: ","
+    encoding: UTF-8
+    columns:
+      year:
+        type: integer
+        description: Reference year of the population count
+        example: 2024
+      bezirk_id:
+        type: integer
+        description: Austrian municipality code (Gemeindekennziffer)
+        example: 50101
+        note: "50101 = Stadt Salzburg"
+      gender:
+        type: string
+        description: Gender category
+        values: [male, female]
+      age_group:
+        type: string
+        description: 5-year age bracket
+        example: "20–24"
+      number:
+        type: float
+        description: Population count (may be fractional due to interpolation)
+        example: 4863.375
+
+not_included:
+  - file: indfile_suf.csv
+    reason: "Protected microdata — Austrian Time Use Survey individual records (Statistik Austria SUF)"
+    records: 7,863
+  - file: efile_suf.csv
+    reason: "Protected microdata — 10-minute activity episodes from time use diaries"
+    records: 2,264,544
+  - file: ddfile_suf.csv
+    reason: "Protected microdata — diary day metadata"

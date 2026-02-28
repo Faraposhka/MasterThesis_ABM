@@ -1,0 +1,21 @@
+person_id,muni_id,home_building_id,gender,age_group,is_child,household_id,n_cars,occupation,education,has_license,has_pt_card,pt_card_type,has_bicycle,bicycle_type,has_scooter,availability_of_car,availability_of_job_car,commute_days,can_wfh,workplace_muni,workplace_building_id
+50101_6,50101,10,female,40—44,False,50101_2bedf0da,1,studying,secondary,True,True,klimaticket,False,,True,all the time,partially,0,no,50101,4189
+50101_54862,50101,11609,female,50—54,False,50101_cbce2af3,0,studying,university,False,True,klimaticket,False,,True,never,partially,0,no,50101,3434
+50101_68876,50101,12499,male,10—14,True,50101_4991a414,0,studying,no data,False,True,klimaticket,True,normal,True,never,never,0,no,50101,26918
+50101_84639,50101,13635,male,20—24,False,50101_d6500356,1,worker,secondary,True,True,klimaticket,True,electric,True,all the time,never,5,no,50101,14059
+50101_100363,50101,14536,male,65—69,False,50101_3b3dd4f6,1,worker,vocational,True,True,discount cards,False,,True,all the time,never,5,yes,50101,12788
+50101_115489,50101,19686,female,45—49,False,50101_85ef38f8,1,worker,other,True,True,klimaticket,False,,True,all the time,never,5,yes,50101,17067
+50101_130445,50101,25451,male,40—44,False,50101_ca20c5b3,2,worker,university,True,True,discount cards,False,,True,all the time,partially,5,yes,50101,31495
+50101_7458,50101,2776,male,5—9,True,50101_3a1860d5,1,studying,no data,False,True,klimaticket,True,normal,True,never,never,0,no,50101,22198
+50101_11223,50101,4508,male,45—49,False,50101_5cf36f03,1,worker,obligatory school,True,True,klimaticket,True,normal,True,all the time,never,5,no,50101,5766
+50101_26500,50101,7070,female,20—24,False,50101_f1ab1030,1,studying,high school,True,True,klimaticket,True,electric,True,never,never,0,no,50101,25172
+50301_158150,50301,80419,male,50—54,False,50301_65b894a1,1,worker,no yet,True,True,discount cards,False,,True,all the time,all the time,5,yes,50317,76607
+50305_173965,50305,53140,male,<4,True,50305_435777ec,0,none,no data,False,True,discount cards,True,electric,True,all the time,never,0,no,,
+50309_189780,50309,84946,male,45—49,False,50309_1d51c484,2,self-employed,high school,True,True,other week/month/year card,False,,True,partially,never,5,yes,50336,101616
+50314_205595,50314,32758,female,65—69,False,50314_8459b2e1,1,worker,vocational,True,True,other week/month/year card,True,normal,True,partially,never,6,no,50317,76238
+50317_221410,50317,76728,male,55—59,False,50317_c655ebc1,1,worker,secondary,True,True,klimaticket,False,,True,all the time,never,5,no,50101,30571
+50323_237225,50323,57455,male,15—19,True,50323_99b3d826,2,studying,no data,False,True,discount cards,False,,True,partially,never,0,no,50303,42936
+50326_253040,50326,38850,female,60—64,False,50326_e870c8df,2,worker,high school,True,True,semester tickets (school),True,normal,True,partially,partially,3,no,50101,12548
+50330_267736,50330,99837,female,<4,True,50330_9ee29e68,1,none,no data,False,True,klimaticket,False,,True,all the time,never,0,no,,
+50337_284670,50337,92898,female,15—19,False,50337_f1a680c3,2,studying,obligatory school,True,True,discount cards,True,normal,True,partially,never,0,no,50326,37636
+50338_300485,50338,48355,female,35—39,False,50338_14b186f9,1,worker,vocational,True,True,discount cards,False,,True,all the time,never,4,yes,50101,3613

@@ -1,0 +1,31 @@
+HID,PID,DIARY,start_slot,end_slot,start_min,end_min,MACT_GR,WHERE,WGHT2,day_type,n_cars,has_bicycle,has_pt_card,availability_of_car,has_license,home_building_id,building_id,workplace_building_id,activity_type
+50101_c95b234e,50101_2026,1,1,25,240,489,1,11,1.0,weekday,2,True,True,all the time,False,1001,1001,6871.0,home
+50101_da4c7595,50101_49338,1,82,144,1050,1679,1,11,1.0,weekend,0,True,True,all the time,True,11250,11250,nan,home
+50101_cba0b593,50101_4751,1,79,82,1020,1059,7,24,1.0,weekend,2,True,True,all the time,True,1215,82520,24352.0,leisure
+50101_916f9f44,50101_68887,1,66,89,890,1129,7,19,1.0,weekend,1,False,True,all the time,True,12499,4667,nan,other
+50101_7efb937e,50101_79483,1,98,102,1210,1259,3,13,1.0,weekday,2,True,True,never,True,13323,16068,nan,work
+50101_1e57d1c3,50101_90101,1,81,144,1040,1679,1,11,1.0,weekend,0,False,True,all the time,True,13892,13892,111968.0,home
+50101_793814bc,50101_103418,1,1,16,240,399,1,11,1.0,weekday,1,True,True,never,False,15335,15335,39804.0,home
+50101_3cf7bad5,50101_110914,1,80,84,1030,1079,7,19,1.0,weekend,1,False,True,all the time,True,18888,42289,25482.0,other
+50101_0cf30bca,50101_120950,1,18,85,410,1089,3,13,1.0,weekday,1,False,True,all the time,True,20701,31567.0,31567.0,work
+50101_05e31fd2,50101_130891,1,79,105,1020,1289,7,14,1.0,weekend,1,False,True,partially,True,25522,21830,20847.0,home
+50101_2e930604,50101_141102,1,103,144,1260,1679,1,11,1.0,weekday,3,True,True,never,True,26857,26857,nan,home
+50101_fe621b1f,50101_151081,1,53,55,760,789,2,13,1.0,weekday,1,True,True,never,True,29063,14507,nan,work
+50101_f7b729ee,50101_156398,1,1,33,240,569,1,11,1.0,weekday,1,True,True,all the time,True,30422,30422,nan,home
+50101_b6fd6b5c,50101_21956,1,61,74,840,979,7,19,1.0,weekend,2,False,True,all the time,True,5693,64568,nan,other
+50101_4b698be9,50101_32294,1,1,36,240,599,1,11,1.0,weekend,2,False,True,partially,True,7808,7808,nan,home
+50301_e2430da5,50301_158452,1,94,94,1170,1179,7,14,1.0,weekend,2,True,True,all the time,True,80529,92221,29884.0,home
+50303_50833647,50303_168979,1,76,84,990,1079,6,19,1.0,weekday,1,False,True,never,True,44022,40749,87512.0,other
+50306_72b597d2,50306_179482,1,76,84,990,1079,7,19,1.0,weekday,2,False,True,all the time,True,55588,33134,nan,other
+50310_0bff57e2,50310_190034,1,60,65,830,889,7,19,1.0,weekend,2,True,True,all the time,False,87145,88397,nan,other
+50312_da2883d9,50312_200602,1,57,59,800,829,2,14,1.0,weekday,2,False,True,all the time,True,96960,109838,nan,home
+50315_684e65c5,50315_211161,1,49,49,720,729,3,24,1.0,weekend,1,True,True,all the time,True,35059,97161.0,97161.0,work
+50317_a9fe6d1d,50317_221678,1,86,144,1090,1679,1,11,1.0,weekend,1,False,True,all the time,True,76878,76878,78396.0,home
+50321_4f0a3415,50321_232122,1,125,126,1480,1499,7,24,1.0,weekday,1,True,True,all the time,True,86738,106366,97130.0,leisure
+50324_a14a6181,50324_242634,1,55,79,780,1029,1,11,1.0,weekday,1,False,True,partially,True,78663,78663,41291.0,home
+50326_c1b31944,50326_253128,1,1,9,240,329,1,11,1.0,weekday,1,False,True,all the time,False,38918,38918,56899.0,home
+50329_9142c5de,50329_263634,1,1,144,240,1679,1,11,1.0,weekend,1,True,True,partially,False,36797,36797,nan,home
+50335_7a82de1d,50335_274118,1,1,50,240,739,1,11,1.0,weekend,0,False,True,all the time,True,63979,63979,6290.0,home
+50337_1aebcad8,50337_284638,1,41,66,640,899,3,13,1.0,weekday,2,True,True,all the time,False,92863,31478.0,31478.0,work
+50338_1e9244f1,50338_295217,1,1,22,240,459,1,11,1.0,weekday,1,True,True,all the time,True,46792,46792,102296.0,home
+50339_7f038cd8,50339_305798,1,98,144,1210,1679,1,11,1.0,weekend,1,True,True,all the time,False,67125,67125,nan,home

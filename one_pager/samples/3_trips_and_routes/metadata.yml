@@ -1,0 +1,175 @@
+dataset:
+  name: Trips & Multimodal Routes
+  description: >
+    Trip records derived from activity schedules (each location change produces
+    a trip) and precomputed routes from OSRM (car, bicycle, walking) and
+    MOTIS (public transport). Routes are cached in a SQLite database; a
+    flattened sample and aggregate percentile statistics are provided here.
+  coordinate_system: "WGS 84 (EPSG:4326)"
+  routing_engines:
+    car: "OSRM (Open Source Routing Machine)"
+    bicycle: "OSRM bicycle profile"
+    walking: "OSRM foot profile"
+    public_transport: "MOTIS (multimodal routing)"
+
+files:
+  trips_sample.csv:
+    description: All generated trips — each row is one person moving between two buildings
+    full_size: 2,149,983 trips
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      person_id:
+        type: string
+        description: Unique person identifier
+      household_id:
+        type: string
+        description: Household of the traveling person
+      origin_building:
+        type: float
+        description: Building ID at trip origin
+      dest_building:
+        type: float
+        description: Building ID at trip destination
+      depart_min:
+        type: integer
+        description: Departure time in minutes since midnight
+        example: 480 (= 08:00)
+      arrive_min:
+        type: integer
+        description: Latest arrival time in minutes since midnight
+      activity_from:
+        type: integer
+        description: Activity code at origin (MACT_GR)
+      activity_to:
+        type: integer
+        description: Activity code at destination
+      day_type:
+        type: string
+        values: [weekday, weekend]
+      n_cars:
+        type: integer
+        description: Cars available to this person's household
+      has_bicycle:
+        type: boolean
+      has_pt_card:
+        type: boolean
+      availability_of_car:
+        type: string
+        values: [all the time, partially, never]
+      has_license:
+        type: boolean
+
+  route_queries_sample.csv:
+    description: Routing queries sent to OSRM/MOTIS with origin-destination coordinates
+    full_size: 2,149,668 unique queries
+    sample_size: 20 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      query_id:
+        type: string
+        description: Unique query identifier
+        example: "q_00000000"
+      origin_id:
+        type: integer
+        description: Origin building ID
+      dest_id:
+        type: integer
+        description: Destination building ID
+      origin_lon:
+        type: float
+        description: Origin longitude (WGS 84)
+      origin_lat:
+        type: float
+        description: Origin latitude (WGS 84)
+      dest_lon:
+        type: float
+        description: Destination longitude
+      dest_lat:
+        type: float
+        description: Destination latitude
+      depart_time_bin:
+        type: integer
+        description: Departure time bin in minutes since midnight
+      day_type:
+        type: string
+        values: [weekday, weekend]
+      required_modes:
+        type: string
+        description: "JSON list of transport modes to query"
+        example: "['car', 'foot', 'pt']"
+
+  routes_cache_sample.csv:
+    description: >
+      Sample of 15 route results extracted from the SQLite route cache
+      (routes_simplified.db). Each entry stores the result of one
+      origin-destination-mode query.
+    full_size: 6,289,109 cached route entries
+    sample_size: 15 rows
+    separator: ","
+    encoding: UTF-8
+    columns:
+      key:
+        type: string
+        description: "Cache key encoding origin, destination, and mode"
+        format: "origin_lon,origin_lat|dest_lon,dest_lat|mode"
+      mode:
+        type: string
+        values: [driving, pt, bicycle, foot]
+      distance_m:
+        type: float
+        description: Route distance in meters
+        unit: meters
+      duration_s:
+        type: float
+        description: Route travel time in seconds
+        unit: seconds
+      speed_kmh:
+        type: float
+        description: Average speed in km/h (distance / duration)
+        unit: km/h
+
+  routes_percentiles_by_mode.csv:
+    description: >
+      Aggregate percentile statistics (p1, p5, p10, p25, p50, p75, p90, p95, p99)
+      for distance, duration, and speed, computed from a 1.57 million row sample
+      (every 4th entry in the route cache). This file is complete, not sampled.
+    full_size: 4 rows (one per mode)
+    separator: ","
+    encoding: UTF-8
+    columns:
+      mode:
+        type: string
+        values: [pt, foot, driving, bicycle]
+      dist_n:
+        type: integer
+        description: Number of samples for distance statistics
+      dist_mean:
+        type: float
+        description: Mean route distance in meters
+      dist_std:
+        type: float
+        description: Standard deviation of distance
+      dist_p1 ... dist_p99:
+        type: float
+        description: Distance percentiles (1st through 99th) in meters
+      dur_n:
+        type: integer
+        description: Number of samples for duration statistics
+      dur_mean:
+        type: float
+        description: Mean route duration in seconds
+      dur_p1 ... dur_p99:
+        type: float
+        description: Duration percentiles in seconds
+      spd_n:
+        type: integer
+        description: Number of samples for speed statistics
+      spd_mean:
+        type: float
+        description: Mean speed in km/h
+      spd_p1 ... spd_p99:
+        type: float
+        description: Speed percentiles in km/h
