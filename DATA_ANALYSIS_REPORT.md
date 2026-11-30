@@ -41,7 +41,7 @@
 - **Used By**: calculate_routes.py (Step 3)
 - **Content**: HID, PID, activity timeslots, activity categories, locations, weights
 - **Necessity**: ESSENTIAL - cannot proceed without this
-- **Sampling**: ✓ Sample created (10K rows = 0.74 MB)
+- **Sampling**:  Sample created (10K rows = 0.74 MB)
   - Represents ~0.5% of records
   - Sufficient for testing pipeline logic and integration
   - For production: Use full file with OSRM/MOTIS caching
@@ -96,7 +96,7 @@
 - **Used By**: Not used in default run_pipeline.py
 - **Could Enhance**: Workplace assignment (synt_hh.py with modifications)
 - **Source**: OpenStreetMap amenities/services/retail
-- **Sampling**: ✓ Sample created (13.7K features = 12 MB)
+- **Sampling**:  Sample created (13.7K features = 12 MB)
   - 5% of complete dataset
   - Sufficient for testing POI enrichment features
   - Production note: Full file useful for regional analysis
@@ -104,7 +104,7 @@
 #### points_sbg.geojson (42.69 MB) - OPTIONAL REFERENCE
 - **Purpose**: Points of interest for Salzburg only
 - **Used By**: Not in default pipeline (could enhance workplace assignment)
-- **Sampling**: ✓ Sample created (493 features = 13 MB)
+- **Sampling**:  Sample created (493 features = 13 MB)
   - 10% spatial subset
   - Good for testing Salzburg-specific POI logic
 
@@ -118,7 +118,7 @@
 - **Purpose**: Surrounding area buildings (commute destinations)
 - **Used By**: None in default pipeline
 - **Could Enhance**: Workplace search area
-- **Sampling**: ✓ Sample created (16.1K features = 49 MB)
+- **Sampling**:  Sample created (16.1K features = 49 MB)
   - 20% spatial subset
   - Note: JSON reseriliazation inflated size; consider compression
 
@@ -272,10 +272,10 @@ These are **INTERMEDIATE CACHES** that can be **regenerated** but require extern
 
 | Category | Files | Total Size | Regenerable | Time | Keep in Git |
 |----------|-------|-----------|------------|------|-------------|
-| Core Outputs (Steps 1-3) | 7 | 110 MB | ✓ Yes | 2 hours | ✗ No |
-| Route Caches (Steps 4-5) | 4 | 53.4 GB | ✓ Yes* | 24 hours* | ✗ No |
-| Temp/Auxiliary | 8 | ~2 GB | ✓ Auto-delete | — | ✗ No |
-| **TOTAL** | **19** | **~55 GB** | **✓ All** | — | **✗ None** |
+| Core Outputs (Steps 1-3) | 7 | 110 MB |  Yes | 2 hours |  No |
+| Route Caches (Steps 4-5) | 4 | 53.4 GB |  Yes* | 24 hours* |  No |
+| Temp/Auxiliary | 8 | ~2 GB |  Auto-delete |  |  No |
+| **TOTAL** | **19** | **~55 GB** | ** All** |  | ** None** |
 
 *Regeneration requires OSRM + MOTIS services running
 
@@ -316,7 +316,7 @@ These are **INTERMEDIATE CACHES** that can be **regenerated** but require extern
 
 #### 5. persons_with_episodes.csv (416 MB)
 - **Type**: CSV text file
-- **Can Sample**: ✓ DONE
+- **Can Sample**:  DONE
 - **Sampling Method**: First 10K persons
 - **Sample Size**: Would be ~10 MB
 - **Recommendation**: Create sample for testing
@@ -324,10 +324,10 @@ These are **INTERMEDIATE CACHES** that can be **regenerated** but require extern
 ### 4.2 Sample File Status
 
 **Created:**
-✓ efile_suf_sample.csv (0.74 MB) - 10K rows from 139 MB
-✓ points_at_sample.geojson (12 MB) - 13.7K features (5%)
-✓ points_sbg_sample.geojson (13 MB) - 493 features (10%)
-✓ buildings_umbgebung_sample.geojson (49 MB) - 16K features (20%)
+ efile_suf_sample.csv (0.74 MB) - 10K rows from 139 MB
+ points_at_sample.geojson (12 MB) - 13.7K features (5%)
+ points_sbg_sample.geojson (13 MB) - 493 features (10%)
+ buildings_umbgebung_sample.geojson (49 MB) - 16K features (20%)
 
 **Recommended to Create:**
 - sbg_buildings_sample.geojson (via stratified sampling, 20-30%)
@@ -352,25 +352,25 @@ These are **INTERMEDIATE CACHES** that can be **regenerated** but require extern
 ### 5.2 Recommended Approach (Enhanced)
 
 ```gitignore
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # ABMobility Git Ignore Configuration
 # Strategy: Track code + small samples; exclude large generated data
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 
 # Default: ignore everything
 *
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # ALLOW: Code & Configuration
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 !*.py                          # Python scripts (pipeline + utilities)
 !*.yml                         # YAML config (config.yml)
 !*.md                          # Markdown docs
 !.gitignore                    # This file
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # ALLOW: Reference Directories & Sample Data
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 !one_pager/                    # Examples & demo data
 !one_pager/**
 !gtfs_motis/                   # Transit schedules
@@ -378,22 +378,22 @@ These are **INTERMEDIATE CACHES** that can be **regenerated** but require extern
 !stat_hh/                      # Household distributions
 !stat_hh/**
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # ALLOW: Small Sample Files (< 50 MB total)
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 !data/*_sample.*               # Sample input data
 !out_precompute/*_sample.*     # Sample output data
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # IGNORE: Large Input Data (too big for version control)
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 data/*.csv                     # Exclude full CSV files
 data/*.geojson                 # Exclude full GeoJSON files
 data/*.tif                     # Exclude raster files
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # IGNORE: Generated Outputs (regenerable from services/input)
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 out_precompute/*.csv           # Pipeline outputs
 out_precompute/*.geojson       # Generated geometries
 out_precompute/*.db            # Route caches
@@ -401,9 +401,9 @@ out_precompute/*.db-shm        # SQLite temporary
 out_precompute/*.db-wal        # SQLite temporary
 out_precompute/*.json          # Cache files
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # IGNORE: Python & System Artifacts
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 __pycache__/                   # Python cache
 *.pyc                          # Compiled Python
 *.pyo                          # Optimized Python
@@ -414,18 +414,18 @@ __pycache__/                   # Python cache
 Thumbs.db                      # Windows artifacts
 *.tmp                          # Temporary files
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # IGNORE: IDE & Development
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 # IGNORE: Output Directories (keep empty structure if needed)
-# ═══════════════════════════════════════════════════════════════════════════
+# 
 master_thesis/results/         # Simulation outputs
 archive/                       # Archived scripts
 ```
@@ -444,17 +444,17 @@ archive/                       # Archived scripts
 
 | File | Size | Type | Essential | In Git | Sample |
 |------|------|------|-----------|--------|--------|
-| efile_suf.csv | 139.1 MB | CSV | YES | ✗ | ✓ 0.74 MB |
-| points_at.geojson | 125.74 MB | GeoJSON | NO | ✗ | ✓ 12 MB |
-| points_sbg.geojson | 42.69 MB | GeoJSON | NO | ✗ | ✓ 13 MB |
-| sbg_buildings.geojson | 42.06 MB | GeoJSON | YES | ✗ | — |
-| buildings_umbgebung.geojson | 29.9 MB | GeoJSON | NO | ✗ | ✓ 49 MB* |
-| pop_density.tif | 23.56 MB | GeoTIFF | NO | ✗ | — |
-| buildings_stadt.geojson | 11.48 MB | GeoJSON | NO | ✗ | — |
-| indfile_suf.csv | 3.92 MB | CSV | YES | ✗ | — |
-| sbg_pop_density.tif | 1.58 MB | GeoTIFF | YES | ✗ | — |
-| ddfile_suf.csv | 1.52 MB | CSV | YES | ✗ | — |
-| sbg_age_gender.csv | 0.05 MB | CSV | YES | ✗ | — |
+| efile_suf.csv | 139.1 MB | CSV | YES |  |  0.74 MB |
+| points_at.geojson | 125.74 MB | GeoJSON | NO |  |  12 MB |
+| points_sbg.geojson | 42.69 MB | GeoJSON | NO |  |  13 MB |
+| sbg_buildings.geojson | 42.06 MB | GeoJSON | YES |  |  |
+| buildings_umbgebung.geojson | 29.9 MB | GeoJSON | NO |  |  49 MB* |
+| pop_density.tif | 23.56 MB | GeoTIFF | NO |  |  |
+| buildings_stadt.geojson | 11.48 MB | GeoJSON | NO |  |  |
+| indfile_suf.csv | 3.92 MB | CSV | YES |  |  |
+| sbg_pop_density.tif | 1.58 MB | GeoTIFF | YES |  |  |
+| ddfile_suf.csv | 1.52 MB | CSV | YES |  |  |
+| sbg_age_gender.csv | 0.05 MB | CSV | YES |  |  |
 | **TOTAL** | **421.61 MB** | | | | |
 
 *Note: GeoJSON sample inflated due to JSON serialization; actual data is ~25% of original
@@ -463,19 +463,19 @@ archive/                       # Archived scripts
 
 | File | Size | Type | Generated By | Regenerable | In Git |
 |------|------|------|--------------|-------------|--------|
-| motis_routes.db | 18.53 GB | SQLite | fetch_motis_routes.py | ✓ 18h* | ✗ |
-| routes_geometry.db | 18.08 GB | SQLite | fetch_osrm_routes.py | ✓ 8h* | ✗ |
-| routes_simplified.db | 9.75 GB | SQLite | simplify_geometries.py | ✓ 20min | ✗ |
-| routes_filtered.db | 7.06 GB | SQLite | filter_unrealistic.py | ✓ 10min | ✗ |
-| persons_with_episodes.csv | 416 MB | CSV | calculate_routes.py | ✓ 45min | ✗ |
-| route_queries.csv | 201 MB | CSV | generate_route_queries.py | ✓ 5min | ✗ |
-| trips.csv | 201 MB | CSV | calculate_routes.py | ✓ 15min | ✗ |
-| people_with_household_and_attrs.csv | 44 MB | CSV | synt_hh.py | ✓ 10min | ✗ |
-| buildings_assigned.geojson | 44.9 MB | GeoJSON | create_pops.py | ✓ 3min | ✗ |
-| workplaces_assigned.csv | 6.31 MB | CSV | synt_hh.py | ✓ 5min | ✗ |
-| households.csv | 5.97 MB | CSV | synt_hh.py | ✓ 5min | ✗ |
-| people.csv | 11.78 MB | CSV | create_pops.py | ✓ 5min | ✗ |
-| **TOTAL** | **~54.6 GB** | | | ✓ All | ✗ None |
+| motis_routes.db | 18.53 GB | SQLite | fetch_motis_routes.py |  18h* |  |
+| routes_geometry.db | 18.08 GB | SQLite | fetch_osrm_routes.py |  8h* |  |
+| routes_simplified.db | 9.75 GB | SQLite | simplify_geometries.py |  20min |  |
+| routes_filtered.db | 7.06 GB | SQLite | filter_unrealistic.py |  10min |  |
+| persons_with_episodes.csv | 416 MB | CSV | calculate_routes.py |  45min |  |
+| route_queries.csv | 201 MB | CSV | generate_route_queries.py |  5min |  |
+| trips.csv | 201 MB | CSV | calculate_routes.py |  15min |  |
+| people_with_household_and_attrs.csv | 44 MB | CSV | synt_hh.py |  10min |  |
+| buildings_assigned.geojson | 44.9 MB | GeoJSON | create_pops.py |  3min |  |
+| workplaces_assigned.csv | 6.31 MB | CSV | synt_hh.py |  5min |  |
+| households.csv | 5.97 MB | CSV | synt_hh.py |  5min |  |
+| people.csv | 11.78 MB | CSV | create_pops.py |  5min |  |
+| **TOTAL** | **~54.6 GB** | | |  All |  None |
 
 *Regeneration time with services running
 
@@ -491,7 +491,7 @@ archive/                       # Archived scripts
    - points_at_sample.geojson
    - points_sbg_sample.geojson
    - buildings_umbgebung_sample.geojson
-3. **Create DATA_MANIFEST.md** (✓ DONE - see separate document)
+3. **Create DATA_MANIFEST.md** ( DONE - see separate document)
 4. **Document data sources** in README for users sourcing files
 
 ### 7.2 For Production Use
@@ -551,3 +551,4 @@ archive/                       # Archived scripts
 - Generated files: Produced by pipeline, can be safely deleted
 
 For detailed file information, see **DATA_MANIFEST.md**.
+

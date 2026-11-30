@@ -1,14 +1,14 @@
 # ABMobility Data - Complete Guide
 **Last Updated**: 2026-11-29
 
-> **🚀 TL;DR**: This project has 54.6 GB of data across input, generated, and cache files. We've analyzed everything, created samples, and provided clear documentation. See **DATA_QUICK_REFERENCE.md** for a 2-minute overview.
+> ** TL;DR**: This project has 54.6 GB of data across input, generated, and cache files. We've analyzed everything, created samples, and provided clear documentation. See **DATA_QUICK_REFERENCE.md** for a 2-minute overview.
 
 ---
 
-## 📚 Documentation Index
+##  Documentation Index
 
 ### For Everyone
-- **[DATA_QUICK_REFERENCE.md](DATA_QUICK_REFERENCE.md)** ⭐ START HERE
+- **[DATA_QUICK_REFERENCE.md](DATA_QUICK_REFERENCE.md)**  START HERE
   - 2-minute quick lookup guide
   - Common commands and troubleshooting
   - File purpose matrix
@@ -41,42 +41,42 @@
 
 ---
 
-## 🎯 Quick Navigation
+##  Quick Navigation
 
 ### "I just cloned the repo. What do I do?"
-→ See **DATA_QUICK_REFERENCE.md** → "Quick Start" section
+ See **DATA_QUICK_REFERENCE.md**  "Quick Start" section
 
 ### "Where's the [filename]? I'm getting a file not found error."
-→ See **DATA_QUICK_REFERENCE.md** → "Common Issues" section  
-→ Or **DATA_MANIFEST.md** → "INPUT DATA FOLDER" section
+ See **DATA_QUICK_REFERENCE.md**  "Common Issues" section  
+ Or **DATA_MANIFEST.md**  "INPUT DATA FOLDER" section
 
 ### "How do I run the pipeline with just sample data for testing?"
-→ See **DATA_QUICK_REFERENCE.md** → "Quick Commands" → "Test with Samples"  
-→ Or **DATA_ANALYSIS_REPORT.md** → "Sampling Strategy"
+ See **DATA_QUICK_REFERENCE.md**  "Quick Commands"  "Test with Samples"  
+ Or **DATA_ANALYSIS_REPORT.md**  "Sampling Strategy"
 
 ### "What's the git strategy? How should I commit/ignore files?"
-→ See **DATA_ANALYSIS_REPORT.md** → "Git Strategy Recommendation" section  
-→ Current **.gitignore** already configured (42 patterns)
+ See **DATA_ANALYSIS_REPORT.md**  "Git Strategy Recommendation" section  
+ Current **.gitignore** already configured (42 patterns)
 
 ### "How do I acquire the full input data?"
-→ See **DATA_MANIFEST.md** → "Data Sources & Attribution" section
+ See **DATA_MANIFEST.md**  "Data Sources & Attribution" section
 
 ### "How long will it take to regenerate route caches?"
-→ See **DATA_QUICK_REFERENCE.md** → "Pipeline Outputs" table  
-→ Or **DATA_ANALYSIS_REPORT.md** → "Output Data Analysis" section
+ See **DATA_QUICK_REFERENCE.md**  "Pipeline Outputs" table  
+ Or **DATA_ANALYSIS_REPORT.md**  "Output Data Analysis" section
 
 ### "I have 50+ GB of route caches. Can I delete them?"
-→ **YES**. See **DATA_QUICK_REFERENCE.md** → "Cleanup Large Caches" command  
-→ They regenerate when needed from OSRM/MOTIS services
+ **YES**. See **DATA_QUICK_REFERENCE.md**  "Cleanup Large Caches" command  
+ They regenerate when needed from OSRM/MOTIS services
 
 ---
 
-## 📊 Data Summary (54.6 GB Total)
+##  Data Summary (54.6 GB Total)
 
 ### INPUT DATA (data/) - 421.61 MB
 ```
 Essential (must have):
-  efile_suf.csv                     139.1 MB    HETUS diary data ⭐ LARGEST
+  efile_suf.csv                     139.1 MB    HETUS diary data  LARGEST
   sbg_buildings.geojson             42.06 MB    Building footprints
   indfile_suf.csv                   3.92 MB     Diary person metadata
   sbg_pop_density.tif               1.58 MB     Population density
@@ -115,7 +115,7 @@ Route Caches (regenerate in 24 hours, needs services):
 
 ---
 
-## ✅ Sample Files Available
+##  Sample Files Available
 
 All 5 largest input files have been sampled for testing:
 
@@ -132,13 +132,13 @@ All 5 largest input files have been sampled for testing:
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Step 1: Understand Your Data
 - Read: **DATA_QUICK_REFERENCE.md** (5 min read)
 
 ### Step 2: Acquire Essential Files
-- Read: **DATA_MANIFEST.md** → "Data Sources & Attribution"
+- Read: **DATA_MANIFEST.md**  "Data Sources & Attribution"
 - Download from HETUS, OpenStreetMap, or local census sources
 - Place in `data/` folder
 
@@ -161,7 +161,7 @@ python run_pipeline.py --all --dry-run
 
 ---
 
-## 🔧 Key Commands Reference
+##  Key Commands Reference
 
 ```bash
 # Test with sample data (fast, verify logic)
@@ -184,7 +184,7 @@ git status
 
 ---
 
-## ⚠️ Common Questions
+##  Common Questions
 
 **Q: "File not found" error when running pipeline**  
 A: You need to download the input files. See DATA_MANIFEST.md for sources.
@@ -209,56 +209,56 @@ A: Git is designed for code, not large data. See DATA_ANALYSIS_REPORT.md for str
 
 ---
 
-## 📋 File Organization
+##  File Organization
 
 ```
 Masterarbeit/
-├── 📄 Documentation (This folder)
-│   ├── DATA_README.md                    ← You are here
-│   ├── DATA_QUICK_REFERENCE.md           ← 2-min quick guide
-│   ├── DATA_MANIFEST.md                  ← Complete inventory
-│   ├── DATA_ANALYSIS_REPORT.md           ← Technical deep-dive
-│   ├── DATA_PROJECT_COMPLETION.md        ← Project summary
-│   ├── PIPELINE_VERIFICATION.md          ← Script status
-│   └── REFACTORING_SUMMARY.md            ← Code history
-│
-├── 🗂️ Input Data (data/)
-│   ├── Essential files (users must provide):
-│   │   ├── efile_suf.csv                 139 MB (HETUS diaries)
-│   │   ├── sbg_buildings.geojson         42 MB (buildings)
-│   │   ├── indfile_suf.csv               3.9 MB (people)
-│   │   ├── sbg_pop_density.tif           1.6 MB (density)
-│   │   ├── ddfile_suf.csv                1.5 MB (metadata)
-│   │   └── sbg_age_gender.csv            0.05 MB (demographics)
-│   │
-│   └── Sample files (in git):
-│       ├── efile_suf_sample.csv          0.74 MB
-│       ├── points_at_sample.geojson      12 MB
-│       ├── points_sbg_sample.geojson     13 MB
-│       ├── buildings_umbgebung_sample    49 MB
-│       └── sbg_buildings_sample.geojson  101 MB
-│
-├── 🔄 Generated Outputs (out_precompute/)
-│   ├── people.csv, households.csv, etc.  ← Regenerate when needed
-│   ├── trips.csv, route_queries.csv      ← Regenerate when needed
-│   └── *.db files (motis, routes, etc.)  ← Regenerate when needed
-│
-├── 🏃 Reference Directories (In Git)
-│   ├── one_pager/                        ← Example data
-│   ├── gtfs_motis/                       ← Transit schedules
-│   └── stat_hh/                          ← Household distributions
-│
-└── 🐍 Code & Config (In Git)
-    ├── run_pipeline.py                   ← Pipeline orchestrator
-    ├── create_pops.py, synt_hh.py, etc.  ← 11 pipeline scripts
-    ├── pipeline_utils.py                 ← Shared utilities
-    ├── config.yml                        ← Service configuration
-    └── .gitignore                        ← Git rules
+  Documentation (This folder)
+    DATA_README.md                     You are here
+    DATA_QUICK_REFERENCE.md            2-min quick guide
+    DATA_MANIFEST.md                   Complete inventory
+    DATA_ANALYSIS_REPORT.md            Technical deep-dive
+    DATA_PROJECT_COMPLETION.md         Project summary
+    PIPELINE_VERIFICATION.md           Script status
+    REFACTORING_SUMMARY.md             Code history
+
+  Input Data (data/)
+    Essential files (users must provide):
+       efile_suf.csv                 139 MB (HETUS diaries)
+       sbg_buildings.geojson         42 MB (buildings)
+       indfile_suf.csv               3.9 MB (people)
+       sbg_pop_density.tif           1.6 MB (density)
+       ddfile_suf.csv                1.5 MB (metadata)
+       sbg_age_gender.csv            0.05 MB (demographics)
+   
+    Sample files (in git):
+        efile_suf_sample.csv          0.74 MB
+        points_at_sample.geojson      12 MB
+        points_sbg_sample.geojson     13 MB
+        buildings_umbgebung_sample    49 MB
+        sbg_buildings_sample.geojson  101 MB
+
+  Generated Outputs (out_precompute/)
+    people.csv, households.csv, etc.   Regenerate when needed
+    trips.csv, route_queries.csv       Regenerate when needed
+    *.db files (motis, routes, etc.)   Regenerate when needed
+
+  Reference Directories (In Git)
+    one_pager/                         Example data
+    gtfs_motis/                        Transit schedules
+    stat_hh/                           Household distributions
+
+  Code & Config (In Git)
+     run_pipeline.py                    Pipeline orchestrator
+     create_pops.py, synt_hh.py, etc.   11 pipeline scripts
+     pipeline_utils.py                  Shared utilities
+     config.yml                         Service configuration
+     .gitignore                         Git rules
 ```
 
 ---
 
-## 🎯 For Different Roles
+##  For Different Roles
 
 ### Data Scientist
 - **Start with**: DATA_QUICK_REFERENCE.md
@@ -266,23 +266,23 @@ Masterarbeit/
 - **Want to test**: Use `*_sample.*` files for rapid experimentation
 
 ### DevOps / Infrastructure
-- **Start with**: DATA_MANIFEST.md → "Data Flow Diagram"
+- **Start with**: DATA_MANIFEST.md  "Data Flow Diagram"
 - **Need caching strategy**: See "Route Caches" section
 - **Configure services**: Edit config.yml with OSRM/MOTIS endpoints
 
 ### Software Engineer
-- **Start with**: DATA_ANALYSIS_REPORT.md → "Git Strategy"
+- **Start with**: DATA_ANALYSIS_REPORT.md  "Git Strategy"
 - **Need git rules**: See updated .gitignore (42 patterns)
 - **Want to test locally**: Use sample data with Docker
 
 ### Project Manager
 - **Executive summary**: DATA_PROJECT_COMPLETION.md
-- **Status**: ✅ All data analyzed, documented, and sampled
+- **Status**:  All data analyzed, documented, and sampled
 - **Ready**: Yes, for immediate use
 
 ---
 
-## 💡 Tips
+##  Tips
 
 1. **Keep the repo small**: Don't commit large data files. Use git for code and small samples.
 
@@ -298,36 +298,37 @@ Masterarbeit/
 
 ---
 
-## 📞 Help & Support
+##  Help & Support
 
 | Question | Resource |
 |----------|----------|
 | Quick overview | DATA_QUICK_REFERENCE.md |
 | File descriptions | DATA_MANIFEST.md |
 | Technical details | DATA_ANALYSIS_REPORT.md |
-| Git strategy | DATA_ANALYSIS_REPORT.md § Git Strategy |
-| Data sources | DATA_MANIFEST.md § Data Sources & Attribution |
-| Troubleshooting | DATA_QUICK_REFERENCE.md § Common Issues |
+| Git strategy | DATA_ANALYSIS_REPORT.md  Git Strategy |
+| Data sources | DATA_MANIFEST.md  Data Sources & Attribution |
+| Troubleshooting | DATA_QUICK_REFERENCE.md  Common Issues |
 | Pipeline status | PIPELINE_VERIFICATION.md |
 | Code changes | REFACTORING_SUMMARY.md |
 
 ---
 
-## ✨ This Analysis Included
+##  This Analysis Included
 
-✅ Complete inventory of 54.6 GB of data  
-✅ Classification: Essential vs. Optional vs. Generated  
-✅ Sampling strategy for 5 largest files  
-✅ Sample files created (176 MB)  
-✅ Updated .gitignore (42 patterns)  
-✅ 4 comprehensive documentation files (47 KB)  
-✅ Regeneration time estimates  
-✅ Data sourcing guide  
-✅ Quick reference for developers  
-✅ Ready for immediate production use  
+ Complete inventory of 54.6 GB of data  
+ Classification: Essential vs. Optional vs. Generated  
+ Sampling strategy for 5 largest files  
+ Sample files created (176 MB)  
+ Updated .gitignore (42 patterns)  
+ 4 comprehensive documentation files (47 KB)  
+ Regeneration time estimates  
+ Data sourcing guide  
+ Quick reference for developers  
+ Ready for immediate production use  
 
-**Status**: ✅ COMPLETE & READY
+**Status**:  COMPLETE & READY
 
 ---
 
 *For detailed information about any aspect of this data, refer to the appropriate documentation file listed above.*
+

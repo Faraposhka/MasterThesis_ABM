@@ -1,7 +1,7 @@
 # Data Files - Quick Reference
 **Last Updated**: 2026-11-29
 
-## 📊 Data Size Summary
+## Data Size Summary
 - **Input Data** (`data/`): 421.61 MB
   - Essential: 192.59 MB (must source externally)
   - Reference: 229 MB (optional enhancements)
@@ -12,21 +12,21 @@
 
 ---
 
-## 🎯 For Quick Start (Testing with Samples)
+## For Quick Start (Testing with Samples)
 
 | Step | Input | Sample Available | Size | Action |
 |------|-------|-------------------|------|--------|
-| 1 | `sbg_buildings.geojson` | — | 42 MB | Download full |
-| 1 | `sbg_pop_density.tif` | ✓ | 1.6 MB | Use full |
-| 1 | `sbg_age_gender.csv` | ✓ | 0.05 MB | Use full |
-| 2 | `stat_hh/*` | ✓ | — | In repo |
-| 3 | `indfile_suf.csv` | ✓ | 3.9 MB | Use full |
-| 3 | `efile_suf.csv` | ✓ **sample** | **0.74 MB** | Use efile_suf_sample.csv |
-| 3 | `ddfile_suf.csv` | ✓ | 1.5 MB | Use full |
+| 1 | `sbg_buildings.geojson` | NO | 42 MB | Download full |
+| 1 | `sbg_pop_density.tif` | YES | 1.6 MB | Use full |
+| 1 | `sbg_age_gender.csv` | YES | 0.05 MB | Use full |
+| 2 | `stat_hh/*` | YES | — | In repo |
+| 3 | `indfile_suf.csv` | YES | 3.9 MB | Use full |
+| 3 | `efile_suf.csv` | YES (sample) | 0.74 MB | Use efile_suf_sample.csv |
+| 3 | `ddfile_suf.csv` | YES | 1.5 MB | Use full |
 
 ---
 
-## 🔧 Essential Files for Pipeline
+## Essential Files for Pipeline
 
 ### MUST HAVE (Pipeline Won't Run Without These)
 ```
@@ -53,7 +53,7 @@ data/
 
 ---
 
-## 📁 Sample Files Available (In Repository)
+## Sample Files Available (In Repository)
 
 | Original | Sample | Reduction | Use For |
 |----------|--------|-----------|---------|
@@ -66,7 +66,7 @@ data/
 
 ---
 
-## 🔄 Pipeline Outputs (Auto-Generated, Don't Commit)
+## Pipeline Outputs (Auto-Generated, Don't Commit)
 
 ### Core Outputs (Regenerate in ~2 hours)
 ```
@@ -94,7 +94,7 @@ out_precompute/
 
 ---
 
-## 🚀 Quick Commands
+## Quick Commands
 
 ### Setup (First Time)
 ```bash
@@ -141,7 +141,7 @@ rm out_precompute/routes_simplified.db
 
 ---
 
-## 📋 File Purpose Reference
+## File Purpose Reference
 
 | File | Used By | Why | Size |
 |------|---------|-----|------|
@@ -157,7 +157,7 @@ rm out_precompute/routes_simplified.db
 
 ---
 
-## ⚠️ Common Issues
+## Common Issues
 
 **Q: "File not found" error**  
 A: Download required input files from HETUS/OSM and place in `data/` folder
@@ -180,7 +180,7 @@ A: Use `*_sample.csv` / `*_sample.geojson` files and modify run_pipeline.py path
 
 ---
 
-## 🔗 Related Documentation
+## Related Documentation
 
 - **Full Details**: `DATA_MANIFEST.md` (file descriptions, sources)
 - **Analysis Report**: `DATA_ANALYSIS_REPORT.md` (detailed breakdown)
