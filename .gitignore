@@ -1,11 +1,100 @@
-# Track only one_pager/ and gtfs_motis/ — ignore everything else
+# ═══════════════════════════════════════════════════════════════════════════
+# ABMobility Git Ignore Configuration
+# Strategy: Track code + small samples; exclude large generated data
+# See DATA_MANIFEST.md for detailed file descriptions
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Default: ignore everything except explicitly allowed files
 *
 
-# Allow these directories
-!one_pager/
-!one_pager/**
-!gtfs_motis/
-!gtfs_motis/**
+# ═══════════════════════════════════════════════════════════════════════════
+# ALWAYS IGNORE: Python & Virtual Environments
+# ═══════════════════════════════════════════════════════════════════════════
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.log
 
-# Allow .gitignore itself
-!.gitignore
+# ═══════════════════════════════════════════════════════════════════════════
+# ALLOW: Code & Configuration
+# ═══════════════════════════════════════════════════════════════════════════
+!*.py                          # Python scripts (pipeline + utilities)
+!*.yml                         # YAML config (config.yml)
+!*.md                          # Markdown docs
+!*.txt                         # Text documentation
+!.gitignore                    # This file
+!/                             # Allow directories
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ALLOW: Reference Directories & Sample Data
+# ═══════════════════════════════════════════════════════════════════════════
+!one_pager/                    # Examples & demo data
+!one_pager/**
+!gtfs_motis/                   # Transit schedules
+!gtfs_motis/**
+!stat_hh/                      # Household distributions
+!stat_hh/**
+
+# ═══════════════════════════════════════════════════════════════════════════
+# ALLOW: Small Sample Files (< 50 MB total)
+# Use for testing without full data; run pipeline to generate full versions
+# ═══════════════════════════════════════════════════════════════════════════
+!data/*_sample.*               # Sample input data (testing)
+!out_precompute/*_sample.*     # Sample output data (testing)
+
+# IGNORE: GitHub size limits
+data/sbg_buildings_sample.geojson     # 101 MB - exceeds GitHub limits
+gtfs_motis/oebb.zip                   # 165 MB - exceeds GitHub hard limit
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IGNORE: Large Input Data Files (too big for version control)
+# Users must source these from HETUS, OpenStreetMap, or local sources
+# ═══════════════════════════════════════════════════════════════════════════
+data/*.csv                     # Exclude full CSV files (139 MB efile_suf.csv, etc.)
+data/*.geojson                 # Exclude GeoJSON files (126 MB points_at.geojson, etc.)
+data/*.tif                     # Exclude raster files (24 MB pop_density.tif, etc.)
+data/*.xml                     # Exclude GeoTIFF metadata
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IGNORE: Generated Pipeline Outputs (regenerable from services)
+# See DATA_ANALYSIS_REPORT.md for regeneration times
+# ═══════════════════════════════════════════════════════════════════════════
+out_precompute/*.csv           # Pipeline CSV outputs (people.csv, trips.csv, etc.)
+out_precompute/*.geojson       # Generated geometries (buildings_assigned.geojson, etc.)
+out_precompute/*.db            # Route caches (53+ GB: motis_routes.db, routes_*.db)
+out_precompute/*.db-shm        # SQLite shared memory (temporary, auto-delete)
+out_precompute/*.db-wal        # SQLite write-ahead log (temporary, auto-delete)
+out_precompute/*.json          # Cache files (routes_cache.json, etc.)
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IGNORE: Python & System Artifacts
+# ═══════════════════════════════════════════════════════════════════════════
+__pycache__/                   # Python cache directory
+*.pyc                          # Compiled Python bytecode
+*.pyo                          # Optimized Python bytecode
+*.egg-info/                    # Package installation info
+.venv/                         # Virtual environment
+venv/                          # Alternative venv location
+*.log                          # Log files (step1.log, step2.log, etc.)
+.DS_Store                      # macOS artifacts
+Thumbs.db                      # Windows artifacts
+*.tmp                          # Temporary files
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IGNORE: IDE & Development Tools
+# ═══════════════════════════════════════════════════════════════════════════
+.vscode/                       # Visual Studio Code
+.idea/                         # JetBrains IDEs
+*.swp                          # Vim swap
+*.swo                          # Vim swap alternate
+*~                             # Emacs backup
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IGNORE: Output Directories & Simulation Results
+# ═══════════════════════════════════════════════════════════════════════════
+master_thesis/results/         # GAMA simulation outputs (not code)
+archive/                       # Archived/deprecated scripts
+*.npy                          # NumPy arrays (temporary computations)
+*.pkl                          # Pickle files (temporary data)
